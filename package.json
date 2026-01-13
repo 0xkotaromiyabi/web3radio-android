@@ -7,13 +7,33 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "postinstall": "sh ./scripts/fix-node-modules.sh || echo 'Fix script not found'"
   },
   "dependencies": {
     "react": "19.2.0",
     "react-native": "0.83.1",
     "@react-native/new-app-screen": "0.83.1",
-    "react-native-safe-area-context": "^5.5.2"
+    "react-native-safe-area-context": "^5.5.2",
+    "@react-navigation/native": "^7.0.15",
+    "@react-navigation/stack": "^7.2.3",
+    "@react-navigation/bottom-tabs": "^7.2.2",
+    "react-native-gesture-handler": "^2.24.0",
+    "react-native-reanimated": "^3.18.1",
+    "react-native-screens": "^4.6.0",
+    "@walletconnect/react-native-compat": "^2.19.2",
+    "@tanstack/react-query": "^5.62.15",
+    "ethers": "^5.7.2",
+    "viem": "^2.21.53",
+    "@solana/web3.js": "^1.98.4",
+    "react-native-sound": "^0.11.2",
+    "react-native-webview": "^13.12.6",
+    "react-native-svg": "^15.13.4",
+    "axios": "^1.7.9",
+    "date-fns": "^3.6.0",
+    "react-native-get-random-values": "^1.11.0",
+    "@craftzdog/react-native-buffer": "^6.0.5",
+    "readable-stream": "^4.5.2"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

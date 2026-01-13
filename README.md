@@ -1,97 +1,108 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Web3 Radio Android
 
-# Getting Started
+React Native application for Web3 Radio - Decentralized radio broadcasting platform.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- 🎵 Live radio streaming
+- 🪙 Web3 wallet integration (WalletConnect)
+- 🎨 NFT Marketplace
+- 📰 News & Events
+- 📡 Multiple radio stations
+- 🔗 Multi-chain support (Base, Solana)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Prerequisites
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- Node.js >= 20
+- React Native development environment
+- Android Studio (for Android development)
+- Xcode (for iOS development, macOS only)
 
-```sh
-# Using npm
-npm start
+## Installation
 
-# OR using Yarn
-yarn start
+```bash
+# Install dependencies
+npm install
+
+# For iOS only
+cd ios && pod install && cd ..
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## Running the App
 
 ### Android
 
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
 ### iOS
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Development Server
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```bash
+npm start
+```
 
-## Step 3: Modify your app
+## Configuration
 
-Now that you have successfully run the app, let's make changes!
+1. **WalletConnect Project ID**: Get your project ID from [WalletConnect Cloud](https://cloud.walletconnect.com) and update `src/config/index.ts`
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+2. **Smart Contract Addresses**: Update contract addresses in `src/config/index.ts`
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+3. **API Endpoints**: Configure your backend API URL in `src/config/index.ts`
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+4. **Radio Stream URLs**: Update stream URLs in `src/screens/StationsScreen.tsx`
 
-## Congratulations! :tada:
+## Project Structure
 
-You've successfully run and modified your React Native App. :partying_face:
+```
+src/
+├── screens/          # App screens
+├── components/       # Reusable components
+├── navigation/       # Navigation configuration
+├── services/         # Business logic services
+├── hooks/           # Custom React hooks
+├── contexts/        # React contexts
+├── types/           # TypeScript type definitions
+├── utils/           # Utility functions
+├── config/          # App configuration
+└── assets/          # Images, fonts, etc.
+```
 
-### Now what?
+## Key Services
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+- **WalletService**: Handles Web3 wallet connections and blockchain interactions
+- **AudioStreamService**: Manages radio streaming playback
 
-# Troubleshooting
+## Building for Production
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Android
 
-# Learn More
+```bash
+cd android
+./gradlew assembleRelease
+```
 
-To learn more about React Native, take a look at the following resources:
+The APK will be located at: `android/app/build/outputs/apk/release/app-release.apk`
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### iOS
+
+```bash
+cd ios
+xcodebuild -workspace Web3RadioAndroid.xcworkspace -scheme Web3RadioAndroid -configuration Release
+```
+
+## Troubleshooting
+
+- **Metro bundler issues**: Clear cache with `npm start -- --reset-cache`
+- **Dependency issues**: Delete `node_modules` and run `npm install` again
+- **Android build issues**: Clean the build with `cd android && ./gradlew clean`
+
+## License
+
+Private
